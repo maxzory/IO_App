@@ -14,7 +14,7 @@
   <p>우리 산업은 <strong>수입 충격</strong>과 <strong>수출 충격</strong> 중 어디에 더 약할까?</p>
 </header>
 <nav aria-label="주요 메뉴">
-  <a href="#guide">사용 순서</a><a href="#levels">분류 선택</a><a href="#diagnosis">충격 유형 진단</a><a href="#explorer">원자료 탐색</a><a href="#simulation">시뮬레이터</a><a href="#method">분석 방법·단위</a>
+  <a href="#guide">사용 순서</a><a href="#levels">분류 선택</a><a href="#diagnosis">충격 유형 진단</a><a href="#simulation">시뮬레이터</a><a href="#explorer">원자료 탐색</a><a href="#method">분석 방법·단위</a>
 </nav>
 <main>
 <aside aria-label="분석 준비 상태" class="loading-status">
@@ -27,10 +27,10 @@
   <ol class="steps">
     <li><a href="#levels"><span class="num">0</span><b>분류 고르기</b><small>산업을 얼마나 잘게 볼지 정해요 (33개~380개)<br/>→ 지도 확대·축소</small></a></li>
     <li><a href="#diagnosis"><span class="num">1</span><b>위험 산업 찾기</b><small>어떤 산업이 수입·수출 충격에 약한지 봐요<br/>→ 건강검진</small></a></li>
-    <li><a href="#simulation"><span class="num">3</span><b>충격 계산하기</b><small>그 충격이 경제 전체에 얼마나 퍼지는지 계산해요<br/>→ 정밀검사</small></a></li>
-    <li><a href="#explorer"><span class="num">2·4</span><b>근거 확인하기</b><small>숫자의 원래 엑셀 값(2)과 지표 뜻(4)을 확인해요<br/>→ 검사 기록·설명서</small></a></li>
+    <li><a href="#simulation"><span class="num">2</span><b>충격 계산하기</b><small>그 충격이 경제 전체에 얼마나 퍼지는지 계산해요<br/>→ 정밀검사</small></a></li>
+    <li><a href="#explorer"><span class="num">3·4</span><b>근거 확인하기</b><small>숫자의 원래 엑셀 값(3)과 지표 뜻(4)을 확인해요<br/>→ 검사 기록·설명서</small></a></li>
   </ol>
-  <p class="note">지름길: 1번 그래프에서 산업을 누른 뒤 <b>"수출 10% 감소를 시뮬레이터에 넣기"</b>를 누르면 3번으로 바로 넘어갑니다. 3번에서는 산업과 금액을 직접 넣을 수도 있어요(증가는 +, 감소는 −).</p>
+  <p class="note">지름길: 1번 그래프에서 산업을 누른 뒤 <b>"수출 10% 감소를 시뮬레이터에 넣기"</b>를 누르면 2번으로 바로 넘어갑니다. 2번에서는 산업과 금액을 직접 넣을 수도 있어요(증가는 +, 감소는 −).</p>
 </section>
 
 <section id="levels">
@@ -77,20 +77,8 @@
   <button id="diag-download" type="button" disabled>진단표 CSV 다운로드</button>
 </section>
 
-<section id="explorer">
-  <h2>2. 원자료 탐색</h2>
-  <p>선택한 시트에서 행 하나를 골라 각 열의 값을 확인합니다. 산업 행뿐 아니라 원표의 합계·분석지표 행(열합, 영향력계수 등)도 포함됩니다.</p>
-  <label>시트<select disabled id="sheet"></select></label>
-  <label>행 이름 검색<input disabled id="row-search" placeholder="예: 자동차, 부가가치"/></label>
-  <label>행 선택<select disabled id="row"></select></label>
-  <p id="unit" class="unit"></p>
-  <label>열 검색<input disabled id="col-search" placeholder="열 이름 또는 코드"/></label>
-  <div class="scroll"><table><caption id="explore-caption">자료를 불러온 후 표시됩니다.</caption><thead><tr><th>열 코드</th><th>열 이름</th><th>원자료 값</th></tr></thead><tbody id="cells"></tbody></table></div>
-  <p class="note">거래표(총·수입·국산)와 최종수요 항목별 유발액 시트의 단위는 <b>백만원</b>, 투입계수·유발계수 시트는 <b>단위 없음</b>(1원당 비율)입니다. 1,000백만원 = 10억원.</p>
-</section>
-
 <section id="simulation">
-  <h2>3. 최종수요 변화 시뮬레이터</h2>
+  <h2>2. 최종수요 변화 시뮬레이터</h2>
   <p>국내 생산물에 대한 최종수요(소비·투자·수출 등)가 늘거나 줄 때 산업별 생산·수입·부가가치가 얼마나 변하는지 계산합니다. 진단표에서 산업을 고른 뒤 <b>"수출 10% 감소"</b> 버튼을 누르면 여기에 자동으로 들어옵니다.</p>
   <label>산업 검색<input disabled id="sector-search" placeholder="산업 이름 또는 코드"/></label>
   <form id="scenario">
@@ -109,6 +97,18 @@
     <button id="download" type="button">전체 산업 결과 CSV 다운로드</button>
     <div class="scroll"><table><caption>산업별 유발액 — 백만원, 생산 변화 절댓값 내림차순</caption><thead><tr><th>코드</th><th>산업</th><th>생산</th><th>수입</th><th>부가가치</th></tr></thead><tbody id="result-rows"></tbody></table></div>
   </div>
+</section>
+
+<section id="explorer">
+  <h2>3. 원자료 탐색</h2>
+  <p>선택한 시트에서 행 하나를 골라 각 열의 값을 확인합니다. 산업 행뿐 아니라 원표의 합계·분석지표 행(열합, 영향력계수 등)도 포함됩니다.</p>
+  <label>시트<select disabled id="sheet"></select></label>
+  <label>행 이름 검색<input disabled id="row-search" placeholder="예: 자동차, 부가가치"/></label>
+  <label>행 선택<select disabled id="row"></select></label>
+  <p id="unit" class="unit"></p>
+  <label>열 검색<input disabled id="col-search" placeholder="열 이름 또는 코드"/></label>
+  <div class="scroll"><table><caption id="explore-caption">자료를 불러온 후 표시됩니다.</caption><thead><tr><th>열 코드</th><th>열 이름</th><th>원자료 값</th></tr></thead><tbody id="cells"></tbody></table></div>
+  <p class="note">거래표(총·수입·국산)와 최종수요 항목별 유발액 시트의 단위는 <b>백만원</b>, 투입계수·유발계수 시트는 <b>단위 없음</b>(1원당 비율)입니다. 1,000백만원 = 10억원.</p>
 </section>
 
 <section id="method">
