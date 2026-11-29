@@ -40,3 +40,13 @@ td{font-variant-numeric:tabular-nums}.type-chip{white-space:nowrap}
 #diagnosis .scroll table{min-width:860px}
 @media(max-width:600px){.type-cards{grid-template-columns:1fr 1fr}.type-card strong{font-size:1.2rem}.type-card .type-desc{display:none}
 .scatter{overflow-x:auto}.scatter svg{min-width:640px}}
+.guide{background:#f6fafb;border-color:#b9d3dc}
+.guide h2{font-size:1.2rem}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;counter-reset:none}
+.steps li{position:relative}
+.steps li:not(:last-child)::after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:#64748b;font-weight:700;z-index:1}
+.steps a{display:block;height:100%;background:#fff;border:1px solid #cfdde4;border-radius:10px;padding:12px;text-decoration:none;color:#172d42}
+.steps a:hover{border-color:#145c70;box-shadow:0 2px 8px rgba(20,92,112,.12)}
+.steps .num{display:inline-block;min-width:28px;padding:0 6px;height:28px;line-height:28px;text-align:center;border-radius:14px;background:#145c70;color:#fff;font-weight:700;font-size:.9rem;margin-right:8px}
+.steps b{font-size:1.02rem}.steps small{display:block;margin-top:6px;color:#526478;line-height:1.5}
+@media(max-width:760px){.steps{grid-template-columns:1fr 1fr}.steps li::after{display:none}}
